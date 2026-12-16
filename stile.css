@@ -168,3 +168,9 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; margin-left: auto; }
 }
 
 .btn.presto { justify-content: center; background: transparent; border: 1px dashed rgba(255,255,255,.28); color: rgba(255,255,255,.75); cursor: default; filter: none; }
+.doc table.breve { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 15px; }
+.doc table.breve th, .doc table.breve td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.doc table.breve th { color: var(--text); background: var(--panel); }
+.doc table.breve td { color: var(--soft); }
+.doc table.breve td:first-child { width: 42%; color: var(--text); }
+@media (max-width: 640px) { .doc table.breve td:first-child { width: auto; } }
