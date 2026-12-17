@@ -19,7 +19,7 @@
 
 <main class="doc">
   <h1>Informativa privacy</h1>
-  <p>Ultimo aggiornamento: 16 dicembre 2026</p>
+  <p>Ultimo aggiornamento: 17 dicembre 2026</p>
 
   <p>Questa informativa spiega, in modo semplice, quali dati tratta <b>Estima</b> (il programma per fare preventivi per Windows), dove finiscono, per quanto tempo restano e quali diritti hai. È scritta ai sensi dell'art. 13 del Regolamento (UE) 2016/679 («GDPR»).</p>
 
@@ -28,7 +28,7 @@
     <tr><th>Cosa</th><th>Dove resta</th></tr>
     <tr><td>Preventivi (file <code>.estima</code>), memoria prezzi, listini e prezzari importati</td><td><b>Sul tuo PC</b> (o nella cartella del tuo server). Estima non li manda a nessuno, salvo quanto scritto sotto per la sincronizzazione.</td></tr>
     <tr><td>Email dell'account, azienda della licenza, elenco dei PC</td><td>Sul server dell'account Faro (Cloudflare), per far funzionare prova e licenza.</td></tr>
-    <tr><td>Dati sincronizzati tra i tuoi PC (dati azienda e logo, archivio voci, sconti, preventivi rapidi, modelli di copertina, impostazioni predefinite e, solo se scegli la cartella, i preventivi)</td><td>Sul server dell'account Faro (Cloudflare), finché non li cancelli. La sincronizzazione si spegne dal menu.</td></tr>
+    <tr><td>Dati sincronizzati tra i tuoi PC (dati azienda e logo, archivio voci, sconti, preventivi rapidi, modelli di copertina, impostazioni predefinite e, solo se scegli la cartella, i preventivi)</td><td>Sul server dell'account Faro (Cloudflare), <b>cifrati sul tuo PC</b> con una chiave che solo tu hai: sul server sono illeggibili, anche per ANStudio. Restano finché non li cancelli; la sincronizzazione si spegne dal menu.</td></tr>
     <tr><td>Controllo degli aggiornamenti</td><td>Estima chiede a GitHub qual è l'ultima versione: GitHub vede l'indirizzo IP, come per qualsiasi sito.</td></tr>
   </table>
   <p>Estima <b>non</b> raccoglie statistiche d'uso, <b>non</b> contiene pubblicità, <b>non</b> usa strumenti di tracciamento e <b>non</b> vende né cede dati a nessuno.</p>
@@ -54,7 +54,8 @@
   <h2>4. Sincronizzazione tra i PC</h2>
   <p>Quando accedi con l'account Faro, la sincronizzazione è <b>accesa</b> e tiene uguali i dati su tutti i PC dello stesso account. Si spegne in ogni momento dal menu ☰ › <i>Sincronizzazione tra i PC</i>, e da lì puoi anche <b>cancellare dal cloud</b> tutti i dati di Estima del tuo account.</p>
   <p>Passano dal server: dati azienda e logo, colori, parametri e veicoli predefiniti, nomi di chi fa le revisioni, voci dell'archivio, sconti dei marchi, preventivi rapidi, modelli di copertina e, <b>solo se scegli una cartella</b> nella finestra della sincronizzazione, i preventivi salvati in quella cartella. Listini METEL e prezzari <b>non</b> passano dal cloud.</p>
-  <p>I dati viaggiano cifrati (HTTPS) e sul server sono accessibili solo con il tuo account; non sono però cifrati con una chiave che conosci solo tu. Il titolare non li consulta, se non su tua richiesta per assistenza.</p>
+  <p><b>Cifratura «a conoscenza zero».</b> Prima di partire, i dati vengono cifrati <b>sul tuo PC</b> con AES-256-GCM, usando una chiave ricavata dalla password del tuo account (PBKDF2-HMAC-SHA256). La chiave non viene mai mandata al server: resta sui tuoi PC, protetta con il tuo utente di Windows. Sul server arrivano e restano solo dati illeggibili: se il server venisse attaccato, i dati della tua azienda non si potrebbero leggere, e non li può leggere nemmeno il titolare. Di ogni dato il server conserva anche un'impronta (SHA-256), che serve solo a capire se è cambiato.</p>
+  <p>Se cambi o dimentichi la password dell'account, i dati nel cloud protetti con la vecchia password non si possono più leggere: Estima li sostituisce con quelli dei tuoi PC, dove restano tutti.</p>
   <p><b>Base giuridica:</b> esecuzione del contratto (art. 6.1.b GDPR): è un servizio che usi tu.</p>
 
   <h2>5. Aggiornamenti</h2>
@@ -82,7 +83,16 @@
   <p>Per i dati che vanno negli Stati Uniti valgono le garanzie del GDPR: Cloudflare aderisce al Data Privacy Framework UE-USA e usa le clausole contrattuali standard della Commissione europea; GitHub usa le clausole contrattuali standard.</p>
 
   <h2>9. Sicurezza</h2>
-  <p>Collegamenti cifrati (HTTPS), password mai trasmessa, impronte anonime dei PC, blocco dei tentativi di accesso ripetuti, file salvati in modo sicuro (il file viene sostituito solo a salvataggio riuscito).</p>
+  <ul>
+    <li><b>Dati sincronizzati cifrati sul PC</b> (AES-256-GCM, chiave dalla tua password, mai inviata): sul server sono illeggibili. GCM blocca anche i dati alterati, e ogni dato è legato al suo nome, così non si possono scambiare.</li>
+    <li><b>Password mai trasmessa</b>: sul PC diventa una chiave di accesso con PBKDF2-HMAC-SHA256 (almeno 100.000 passaggi, sale diverso per ogni account). La chiave che cifra i dati è un'altra e non si ricava da quella di accesso.</li>
+    <li><b>Collegamenti cifrati</b> (HTTPS/TLS) per licenza, sincronizzazione e aggiornamenti.</li>
+    <li>Sul server, in più, Cloudflare cifra i dati salvati (AES-256).</li>
+    <li>Accesso salvato e chiave dei dati protetti con l'utente di Windows (DPAPI).</li>
+    <li>Licenze firmate digitalmente (Ed25519), impronte anonime dei PC (SHA-256), blocco dei tentativi di accesso ripetuti.</li>
+    <li>File salvati in modo sicuro: il file viene sostituito solo a salvataggio riuscito.</li>
+  </ul>
+  <p><b>Quello che dipende da te:</b> i file sul PC e nella cartella del server (preventivi, archivio, memoria prezzi, listini) Estima non li cifra. Proteggi i computer con la password di Windows e, se puoi, con la cifratura del disco (BitLocker), e dai accesso alla cartella del server solo a chi serve. Scegli per l'account una password lunga e diversa dalle altre.</p>
 
   <h2>10. I tuoi diritti</h2>
   <p>Puoi chiedere in ogni momento di <b>vedere</b> i dati che ti riguardano, <b>correggerli</b>, <b>cancellarli</b>, <b>limitarne</b> l'uso, <b>riceverli</b> in un formato leggibile (portabilità) e <b>opporti</b> ai trattamenti basati sul legittimo interesse (artt. 15-22 GDPR). Scrivi o chiama come indicato al punto 1: rispondiamo entro un mese.</p>
